@@ -99,14 +99,23 @@ section svg{width:42px;height:50px;color:var(--gold)}h2{font:bold 42px var(--ser
  overscroll-behavior:none
 }
 .mobile body{position:fixed;inset:0;overscroll-behavior:none}
+/* Logical top points to the right edge when the browser stays portrait. */
+.mobile.sideways{
+ --top:max(10px,env(safe-area-inset-right));--bt:max(14px,env(safe-area-inset-left));
+ --lf:max(15px,env(safe-area-inset-top));--rt:max(15px,env(safe-area-inset-bottom))
+}
+.mobile.sideways body{inset:0 auto auto 100%;transform-origin:0 0;transform:rotate(90deg)}
+.mobile #home{max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:6px 4px}
+.mobile #lobby{padding-inline:var(--lf) var(--rt)}
+.mobile #pairBox textarea{font-size:16px}
 .mobile #field,.mobile #touchPad button{touch-action:none}
 .mobile button{touch-action:manipulation}
 .mobile #tools{top:var(--top);right:var(--rt);gap:5px}
-.mobile #home{left:max(6vw,var(--lf));top:50%;font-size:clamp(11px,2.65vmin,18px)}
+.mobile #home{left:max(6vmax,var(--lf));top:50%;font-size:clamp(11px,2.65vmin,18px)}
 .mobile #home p{font-size:1.05em;margin:1.15em 0 .75em}
 .mobile #roster{font-size:1.04em;margin-bottom:1.1em}
-.mobile h1{font-size:min(7.5vw,15vh)}
-.mobile .choose,.mobile #help,.mobile #play{width:min(39vw,290px);max-width:none}
+.mobile h1{font-size:min(7.5vmax,15vmin)}
+.mobile .choose,.mobile #help,.mobile #play{width:min(39vmax,290px);max-width:none}
 .mobile .choose{margin-bottom:8px;font-size:14px}
 .mobile .choose button{font-size:24px;min-width:48px;min-height:42px;padding:0 10px}
 .mobile #help{padding:0;min-height:43px;font-size:14px}
@@ -114,7 +123,7 @@ section svg{width:42px;height:50px;color:var(--gold)}h2{font:bold 42px var(--ser
 .mobile #hud:not([hidden])~#overlay{touch-action:pan-y}
 .mobile #touchPad{display:block}
 .mobile #squads,.mobile #orders,.mobile #quick,.mobile #speed,.mobile #vitals>div{display:none}
-.mobile #vitals{top:var(--top);left:var(--lf);bottom:auto;width:clamp(122px,24vw,200px);padding:3px 8px 5px;border-width:2px}
+.mobile #vitals{top:var(--top);left:var(--lf);bottom:auto;width:clamp(122px,24vmax,200px);padding:3px 8px 5px;border-width:2px}
 .mobile label{font-size:11px;gap:4px;margin:1px 0}
 .mobile label>div{height:6px}
 .mobile label span{width:21px}
@@ -122,7 +131,7 @@ section svg{width:42px;height:50px;color:var(--gold)}h2{font:bold 42px var(--ser
 .mobile .teams b{font-size:14px;padding:6px 23px}
 .mobile .teams strong{font-size:19px}
 .mobile .teams span{width:39px;height:39px;font-size:21px}
-.mobile #call{top:calc(var(--top) + 43px);font-size:14px;max-width:80vw;white-space:normal;text-align:center;padding:6px 14px;width:max-content}
+.mobile #call{top:calc(var(--top) + 43px);font-size:14px;max-width:80vmax;white-space:normal;text-align:center;padding:6px 14px;width:max-content}
 #mapSpot{position:absolute;right:var(--rt);top:calc(var(--top) + 51px);width:clamp(72px,20vmin,112px);aspect-ratio:1}
 #stick{position:absolute;bottom:calc(var(--bt) + 14px);left:calc(var(--lf) + 16px);width:var(--pad);height:var(--pad);
  border-radius:50%;border:2px solid #fff2cda3;display:grid;place-items:center;
@@ -157,24 +166,7 @@ section svg{width:42px;height:50px;color:var(--gold)}h2{font:bold 42px var(--ser
 #tactics button:disabled{opacity:.4}
 #selectTroops small{display:block;font-size:11px;color:#b8dbdf;white-space:nowrap;margin-top:5px}
 #reform{width:100%}
-@media(orientation:portrait){
- .mobile #home{left:0;top:0;bottom:0;transform:none;width:100%;display:flex;flex-direction:column;align-items:center;padding:calc(var(--top) + 50px) 0 var(--bt);font-size:clamp(13px,3.5vw,18px)}
- .mobile #shade{background:linear-gradient(#091723dc,transparent 36%,transparent 48%,#081623ed 75%)}
- .mobile .eyebrow{display:none}
- .mobile h1{font-size:15vw;margin:0 0 .1em;text-shadow:0 3px 16px #0c1b2acd}
- .mobile .sub{font-size:.85em}
- .mobile #home p{margin:auto 0 .7em}
- .mobile #play,.mobile #help,.mobile .choose{width:min(79vw,355px)}
- .mobile .teams{top:calc(var(--top) + 54px)}
- .mobile #call{top:calc(var(--top) + 100px);max-width:68vw}
- .mobile .teams b{font-size:13px;padding:4px 14px}
- .mobile .teams span{font-size:17px;width:30px;height:30px;margin:0 -6px}
- .mobile #vitals{width:42vw}
- #mapSpot{top:calc(var(--top) + 54px);width:17vw}
- #touchPad #command{top:calc(var(--top) + 49px);width:18vw;gap:2px}
- #command svg{width:16px}
-}
-@media(max-height:420px){
+@media(max-height:420px),(max-width:420px){
  .mobile #home p,.mobile .eyebrow{display:none}
  .mobile #roster{margin:.85em 0}
  .mobile section{padding:8px 15px}
@@ -184,7 +176,7 @@ section svg{width:42px;height:50px;color:var(--gold)}h2{font:bold 42px var(--ser
  #touchHelp p{padding-top:5px}
  #selectTroops,#selectOrder{margin-bottom:6px}
 }
-@media(max-height:340px){
+@media(max-height:340px),(max-width:340px){
  .mobile .sub,.mobile #roster{display:none}
  .mobile h1{margin-bottom:12px}
  #mapSpot{width:57px}
@@ -202,12 +194,11 @@ section svg{width:42px;height:50px;color:var(--gold)}h2{font:bold 42px var(--ser
 .mobile #loadout kbd{display:none}
 .mobile #loadout button{min-width:51px;padding:0 9px;height:44px}
 @media(max-width:900px){#loadout button{padding:0 6px}#loadout kbd{display:none}}
-@media(max-width:660px) and (orientation:landscape){
+@media(max-width:660px) and (max-height:660px){
  .mobile #loadout,.mobile #weapons{gap:3px}
  .mobile #loadout button{min-width:44px;padding:0 5px}
  .mobile #loadout #mount{margin-left:1px}
 }
-@media(orientation:portrait){.mobile #loadout{bottom:calc(var(--bt) + var(--key)*2.56 + 27px)}}
 
 #loadout button{transition:filter .12s,transform .12s}
 #vitals small{font-size:12px}
@@ -218,14 +209,14 @@ section svg{width:42px;height:50px;color:var(--gold)}h2{font:bold 42px var(--ser
 #roster{margin-bottom:1.2em}
 #squads>div{grid-template-columns:24px 40px 23px 36px}
 @media(max-width:860px){#sizes{width:min(18rem,42vw)}}
-.mobile #sizes{width:min(39vw,290px)}
-@media(orientation:portrait){.mobile #sizes{width:min(79vw,355px)}}
-@media(orientation:landscape) and (max-height:480px){
+.mobile #sizes{width:min(39vmax,290px)}
+
+@media(max-height:480px),(max-width:480px){
  .mobile .eyebrow,.mobile #home p{display:none}
  .mobile #roster{margin:.6em 0}
- .mobile h1{font-size:min(14vh,8vw)}
+ .mobile h1{font-size:min(14vmin,8vmax)}
 }
-@media(orientation:landscape) and (max-height:350px){
+@media(max-height:350px),(max-width:350px){
  .mobile #sizes button{min-height:34px}
  .mobile #sizes,.mobile .choose{margin-bottom:4px}
 }
@@ -234,7 +225,7 @@ section svg{width:42px;height:50px;color:var(--gold)}h2{font:bold 42px var(--ser
 .mobile #touchPad #command{top:calc(var(--top) + 62px)}
 .mobile #roster{font-size:clamp(12px,1em,16px);white-space:nowrap}
 #roster{white-space:nowrap}
-@media (max-width:930px) and (orientation:landscape){.mobile #roster{font-size:clamp(10px,1.7vw,14px)}}
+@media(max-width:930px) and (max-height:930px){.mobile #roster{font-size:clamp(10px,1.7vmax,14px)}}
 
 #launch{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(18rem,32vw)}
 #launch #play,#online{width:100%;max-width:none;font:700 clamp(16px,1.12em,22px) var(--serif);min-height:48px;padding:8px 0}
@@ -260,10 +251,9 @@ section svg{width:42px;height:50px;color:var(--gold)}h2{font:bold 42px var(--ser
 #netBanner{position:absolute;z-index:7;top:37%;left:50%;transform:translateX(-50%);padding:12px 23px;background:#0c1d2bf0;color:#ffe1a0;font:bold 20px var(--serif);white-space:nowrap;pointer-events:none}
 #lobby button:disabled{opacity:.62}
 @media(max-width:860px){#launch{width:min(18rem,42vw)}}
-.mobile #launch{width:min(39vw,290px)}
-@media(orientation:portrait){.mobile #launch{width:min(79vw,355px)}}
-@media(max-height:480px){#lobby section{padding:12px 24px}#lobby h2{font-size:26px;margin:0 0 4px}#lobby p{margin:5px 0}#lobby .gold{margin:6px 0}#lobby .rune{display:none}#leaveRoom{margin-top:2px}#roomInfo{padding-top:6px}}
+.mobile #launch{width:min(39vmax,290px)}
 
+@media(max-height:480px),(max-width:480px){#lobby section{padding:12px 24px}#lobby h2{font-size:26px;margin:0 0 4px}#lobby p{margin:5px 0}#lobby .gold{margin:6px 0}#lobby .rune{display:none}#leaveRoom{margin-top:2px}#roomInfo{padding-top:6px}}
 
 #routes{display:grid;grid-template-columns:.7fr 1fr 1.4fr 1.15fr;border:1px solid #bda26d70;gap:2px;background:#0c1c25;padding:3px}
 #routes label,#localChoice{display:flex;align-items:center;justify-content:center;cursor:pointer;min-height:36px;font:14px sans-serif;color:#c4d5df;margin:0;position:relative}
@@ -279,9 +269,24 @@ section svg{width:42px;height:50px;color:var(--gold)}h2{font:bold 42px var(--ser
 #netStats{position:absolute;right:2vw;top:71px;color:#e4f8f9;background:#071b27c9;padding:5px 8px;border-right:2px solid var(--gold);font:14px/1.2 sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mobile #netStats{right:var(--rt);top:calc(var(--top) + 42px);font-size:12px;padding:2px 4px}
 .mobile:has(#netStats:not([hidden])) #mapSpot{top:calc(var(--top) + 64px)}
-@media(orientation:portrait){.mobile #netStats{top:calc(var(--top) + 97px);right:50%;transform:translateX(50%)}.mobile:has(#netStats:not([hidden])) #call{top:calc(var(--top) + 120px)}.mobile:has(#netStats:not([hidden])) #mapSpot{top:calc(var(--top) + 122px)}}
-@media(max-height:480px){#lobby section{padding:9px 18px}#lobby{padding:6px 14px}#roomInfo{font-size:12px}#lobby .gold{font-size:18px;min-height:42px}#leaveRoom{min-height:30px}#routes label{min-height:30px}#lobby h2{font-size:22px}#lobby #teamsPreview{display:none}#localChoice{min-height:28px}}
+
+@media(max-height:480px),(max-width:480px){#lobby section{padding:9px 18px}#lobby{padding:6px 14px}#roomInfo{font-size:12px}#lobby .gold{font-size:18px;min-height:42px}#leaveRoom{min-height:30px}#routes label{min-height:30px}#lobby h2{font-size:22px}#lobby #teamsPreview{display:none}#localChoice{min-height:28px}}
 @media(max-width:390px){#lobby section{padding-inline:12px}#routes label{font-size:13px}}
+@media(max-height:300px),(max-width:300px){
+ .mobile #help{min-height:31px}
+ .mobile .choose button,.mobile #sizes button{min-height:32px;padding-block:0}
+ .mobile #launch button{min-height:39px;padding-block:4px}
+ .mobile #stick{bottom:var(--bt);left:var(--lf)}
+ .mobile{--pad:88px;--key:44px}
+ .mobile #mapSpot{width:44px}
+}
+@media(max-height:600px) and (max-width:600px){
+ .mobile .teams b{font-size:12px;padding-inline:13px}
+ .mobile .teams span{width:29px;height:29px;font-size:16px}
+ .mobile #tools{gap:3px}
+ .mobile #tools button{width:34px;height:34px}
+ .mobile #loadout{left:47%}
+}
 </style>
 <body>
 <canvas id="field"></canvas>
@@ -1066,6 +1071,16 @@ function planFormations(){
 let pad={forward:0,left:0,power:0,attack:false,guard:false,pointers:new Map(),lastTap:null};
 const stick=$('stick'),thumb=$('thumb');
 let mapRect;
+// Invert the body's clockwise rotation for drag vectors and HUD anchors.
+function gamePoint(e){
+ return document.documentElement.classList.contains('sideways')
+  ? {x:e.clientY,y:h-e.clientX} : {x:e.clientX,y:e.clientY}
+}
+function gameRect(element){
+ const r=element.getBoundingClientRect();
+ return document.documentElement.classList.contains('sideways')
+  ? {left:r.top,top:h-r.right,width:r.height,height:r.width} : r
+}
 function resetPad(){
  pad.forward=pad.left=pad.power=0;pad.attack=pad.guard=false;
  pad.lastTap=null;pad.pointers.clear();
@@ -1083,7 +1098,7 @@ function moveStick(p,x,y){
 function fingerDown(e){
  if(!touchDevice||state!=='play'||net.menu||e.pointerType==='mouse')return;
  const el=e.currentTarget;
- const x=e.clientX,y=e.clientY,rect=stick.getBoundingClientRect();
+ const {x,y}=gamePoint(e),rect=gameRect(stick);
  const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
  const kind=el.dataset.action||(Math.hypot(x-cx,y-cy)<rect.width*.85?'move':'look');
  e.preventDefault();
@@ -1102,7 +1117,7 @@ function fingerDown(e){
 function fingerMove(e){
  const p=pad.pointers.get(e.pointerId);
  if(!p||state!=='play')return;
- const x=e.clientX,y=e.clientY,dx=x-p.x,dy=y-p.y;
+ const {x,y}=gamePoint(e),dx=x-p.x,dy=y-p.y;
  if(p.kind==='move')moveStick(p,x,y);
  else if(p.kind==='look'||((p.kind==='attack'||p.kind==='guard')&&!aimGesture(dx,dy))){
   const scale=3.15/Math.min(540,Math.max(335,Math.min(w,h)));
@@ -1160,11 +1175,16 @@ function bindTouchControls(){
   for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,fingerUp)
  }
  if(!document.fullscreenEnabled)$('full').hidden=true;
- $('command').onclick=()=>{
-  if(state!=='play')return;
+ function openTactics(){
+  if(state!=='play'||net.menu)return;
   resetPad();keys.clear();stopAction();if(net.play)net.menu='tactics';else state='tactics';
   $('tactics').hidden=false;refreshTactics()
+ }
+ // A touch release can arrive without a synthetic click after a look gesture.
+ $('command').onpointerup=e=>{
+  if(e.pointerType==='touch'&&$('command').contains(document.elementFromPoint(e.clientX,e.clientY)))openTactics()
  };
+ $('command').onclick=openTactics;
  for(const button of $('selectTroops').children)button.onclick=()=>{
   selected=button.dataset.role;updateOrders();refreshTactics()
  };
@@ -2401,11 +2421,17 @@ function duelFrame(dt){
 const ink=$('marks').getContext('2d');
 let w,h,dpr;
 function resize(){
- w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio,1.5);
+ // Keep one landscape coordinate system, even in a portrait-locked browser.
+ const sideways=touchDevice&&innerHeight>innerWidth;
+ document.documentElement.classList.toggle('sideways',sideways);
+ w=sideways?innerHeight:innerWidth;h=sideways?innerWidth:innerHeight;
+ dpr=Math.min(devicePixelRatio,1.5);
+ document.body.style.width=sideways?w+'px':'';
+ document.body.style.height=sideways?h+'px':'';
  if(touchDevice){if(pad.attack)cancelDraw();resetPad();mapRect=null}
  renderer.setPixelRatio(touchDevice?Math.min(dpr,1180/Math.max(w,h)):Math.min(dpr,1600/w));renderer.setSize(w,h,false);
  $('marks').width=w*dpr;$('marks').height=h*dpr;ink.setTransform(dpr,0,0,dpr,0,0);
- camera.aspect=w/h;camera.fov=touchDevice&&w<h?58:48;camera.updateProjectionMatrix()
+ camera.aspect=w/h;camera.fov=48;camera.updateProjectionMatrix()
 }
 window.addEventListener('resize',resize);resize();
 let state='home',difficulty=1,selected='all',hero,units=[],time=0,elapsed=0,kills=0,flash=0,notice=0;
@@ -2553,8 +2579,8 @@ function home(){
  showLevel(difficulty)
 }
 function positionMenu(){
- if(camera.fov!==(touchDevice&&w<h?58:48)){
-  camera.fov=touchDevice&&w<h?58:48;camera.updateProjectionMatrix()
+ if(camera.fov!==48){
+  camera.fov=48;camera.updateProjectionMatrix()
  }
  let d=Math.max(5.36,8.8/camera.aspect);
  camera.position.set(.04*sin(time*.3),1.45,d);
@@ -2562,12 +2588,6 @@ function positionMenu(){
  hero.root.position.x=d*camera.aspect*.165;
  display.position.x=hero.root.position.x-1.55;
  pool[1].root.position.x=hero.root.position.x+2.1;
- if(touchDevice&&w<h){
-  const range=Math.max(6.4,4.25/camera.aspect);
-  camera.position.set(.18,1.64,range);
-  camera.lookAt(0,1.6-range*.078,0);
-  hero.root.position.x=.18;display.position.x=-1.37;pool[1].root.position.x=2.35
- }
  sun.target.position.set(0,0,0);sun.position.set(-24,30,-27)
 }
 home();
@@ -2677,7 +2697,13 @@ $('prev').onclick=()=>showLevel(difficulty-1);$('next').onclick=()=>showLevel(di
 $('play').onclick=start;$('help').onclick=()=>modal('help');
 $('pause').onclick=()=>modal('pause');$('back').onclick=home;$('resume').onclick=resume;
 $('audio').onclick=()=>{muted=!muted;$('audio').classList.toggle('off',muted);enableSound();tone(440,550,.15)};
-$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
+$('full').onclick=async()=>{
+ try{
+  if(document.fullscreenElement){await document.exitFullscreen();return}
+  await document.documentElement.requestFullscreen();
+  if(touchDevice)await screen.orientation?.lock?.('landscape')
+ }catch{/* The CSS rotation also works without fullscreen or orientation lock. */}
+};
 window.addEventListener('keydown',e=>{
  let k=e.code;
  if(k==='Space'||k.startsWith('Arrow'))e.preventDefault();
@@ -2730,11 +2756,10 @@ window.addEventListener('contextmenu',e=>e.preventDefault());
 window.addEventListener('blur',()=>{keys.clear();if(state==='play')modal('pause')});
 const held=(...ks)=>ks.some(k=>keys.has(k));
 function chase(dt){
- const range=touchDevice&&w<h?Math.min(1.68,1.04/camera.aspect):1;
  const bow=fight.kit===2,seat=hero.seating??1;
  const focusY=1.48+.9*seat;
- view.distance+=((bow?5.65: view.zoom*(.79+.21*seat))*range+hero.speed*.035-view.distance)*(1-Math.exp(-10*dt));
- const baseFov=touchDevice&&w<h?58:48;
+ view.distance+=((bow?5.65: view.zoom*(.79+.21*seat))+hero.speed*.035-view.distance)*(1-Math.exp(-10*dt));
+ const baseFov=48;
  const expansion=hero.pony&&!bow&&!motionSetting.matches?clamp((hero.speed-7)*.74,0,6):0;
  const targetFov=baseFov+expansion;
  if(Math.abs(camera.fov-targetFov)>.001){
@@ -3033,7 +3058,7 @@ function markUnit(x,y,u,d){
  ink.fillText(u.spear?'枪':roles[u.role][0],x,y+(d>27?3.5:4.5))
 }
 function radar(){
- if(touchDevice&&!mapRect)mapRect=$('mapSpot').getBoundingClientRect();
+ if(touchDevice&&!mapRect)mapRect=gameRect($('mapSpot'));
  const x=touchDevice?mapRect.left+mapRect.width/2:w-77-w*.02;
  const y=touchDevice?mapRect.top+mapRect.height/2:h-h*.034-105,r=74;
  ink.save();ink.translate(x,y);
